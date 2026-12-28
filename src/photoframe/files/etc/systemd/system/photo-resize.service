@@ -1,0 +1,8 @@
+[Unit]
+Description=Resize new photos for the slideshow
+
+[Service]
+Type=oneshot
+User=kiosk
+Nice=10
+ExecStart=/usr/local/bin/photo-resize

@@ -1,0 +1,10 @@
+#!/bin/sh
+# Keep Chrome running: if it is closed or crashes, open it again.
+PREFS="$HOME/.config/google-chrome/Default/Preferences"
+while true; do
+  # After a power cut, skip the "Restore pages?" bubble.
+  [ -f "$PREFS" ] && sed -i 's/"exit_type":"Crashed"/"exit_type":"Normal"/' "$PREFS"
+  google-chrome --start-maximized --no-first-run --no-default-browser-check \
+    --password-store=basic
+  sleep 2
+done

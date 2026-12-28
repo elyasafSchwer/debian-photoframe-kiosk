@@ -1,0 +1,5 @@
+// Also auto-update Google Chrome and regular Debian updates.
+Unattended-Upgrade::Origins-Pattern {
+        "origin=Google LLC";
+        "origin=Debian,codename=${distro_codename}-updates";
+};

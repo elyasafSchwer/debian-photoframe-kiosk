@@ -1,0 +1,6 @@
+[Unit]
+Description=Nightly reboot (keeps Chrome fresh after updates)
+
+[Service]
+Type=oneshot
+ExecStart=/bin/systemctl reboot

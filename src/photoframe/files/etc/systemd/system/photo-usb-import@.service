@@ -1,0 +1,6 @@
+[Unit]
+Description=Import photos from USB %I
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/photo-usb-import /dev/%I

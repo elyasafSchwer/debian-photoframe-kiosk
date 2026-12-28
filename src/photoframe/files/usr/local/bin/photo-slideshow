@@ -1,0 +1,12 @@
+#!/bin/bash
+# Screensaver: shuffled photos, one every 10 seconds, no zoom/pan effects.
+# xscreensaver gives us the window to draw on in $XSCREENSAVER_WINDOW.
+rm -f /tmp/slideshow.*
+LIST=$(mktemp /tmp/slideshow.XXXXXX)
+find /srv/photos/display -type f -iname '*.jpg' | shuf > "$LIST"
+# mpv must not ask to keep the screen awake, or xscreensaver closes itself.
+export SDL_VIDEO_ALLOW_SCREENSAVER=1
+exec mpv --wid="$XSCREENSAVER_WINDOW" --playlist="$LIST" \
+  --image-display-duration=10 --loop-playlist=inf \
+  --vo=x11 --no-audio --stop-screensaver=no --input-gamepad=no \
+  --osc=no --osd-level=0 --no-input-default-bindings --really-quiet

@@ -1,0 +1,23 @@
+#!/bin/bash
+# Called when a USB partition is plugged in. Copies <usb>/photos/* into originals/.
+DEV="$1"
+MNT=$(mktemp -d /run/photo-usb.XXXXXX)
+X=(--uid=kiosk -E DISPLAY=:0 -E XAUTHORITY=/home/kiosk/.Xauthority --collect --quiet)
+# Messages run as their own units so they outlive this service.
+msg() { systemd-run "${X[@]}" xmessage -center -timeout "$2" -buttons OK "$1"; }
+
+mount -o ro "$DEV" "$MNT" || { rmdir "$MNT"; exit 0; }
+dir=$(find "$MNT" -maxdepth 1 -type d -iname photos | head -n1)
+runuser -u kiosk -- env DISPLAY=:0 xscreensaver-command -deactivate >/dev/null 2>&1
+
+if [ -z "$dir" ]; then
+  msg "USB: no 'photos' folder found on this drive." 15
+else
+  systemd-run "${X[@]}" --unit=photo-usb-busy xmessage -center -buttons "" "Copying photos from USB... do not remove it."
+  n=$(runuser -u kiosk -- rsync -rt --ignore-existing --exclude='.*' --out-format='%n' "$dir"/ /srv/photos/originals/ | grep -vc '/$')
+  sync
+  systemctl stop photo-usb-busy 2>/dev/null
+  msg "Done: $n new photos copied. You can remove the USB now." 30
+  systemctl start --no-block photo-resize.service
+fi
+umount "$MNT"; rmdir "$MNT"

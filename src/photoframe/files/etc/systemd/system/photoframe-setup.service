@@ -1,0 +1,15 @@
+[Unit]
+Description=Photo frame: finish installation (retries until it succeeds)
+Wants=network-online.target
+After=network-online.target
+ConditionPathExists=!/var/lib/photoframe/done
+StartLimitIntervalSec=0
+
+[Service]
+Type=oneshot
+ExecStart=/bin/bash /usr/local/share/photoframe/setup.sh
+Restart=on-failure
+RestartSec=30
+
+[Install]
+WantedBy=multi-user.target
