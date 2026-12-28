@@ -106,6 +106,16 @@ Logs:
 
 Then rebuild the ISO with `PASSWORD=... ./build.sh`.
 
+## Troubleshooting
+
+See [TROUBLESHOOTING.md](TROUBLESHOOTING.md). It covers:
+
+- photos missing after a USB import
+- bulk copying from Windows with `robocopy`
+- copying photos from an Ubuntu live USB
+- network problems
+- an install that didn't finish
+
 ## Changing the password after install
 
 ```bash
