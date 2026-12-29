@@ -182,6 +182,21 @@ systemctl status photoframe-setup --no-pager
 
 ---
 
+## Sound is too quiet / comes out of the wrong output
+
+As `kiosk` (SSH or Ctrl+Alt+F2):
+
+```bash
+wpctl status                                   # Audio -> Sinks: outputs, * = current, with IDs
+wpctl set-volume @DEFAULT_AUDIO_SINK@ 100%
+wpctl set-mute @DEFAULT_AUDIO_SINK@ 0
+wpctl set-default <ID>                         # e.g. switch from HDMI to the built-in speaker
+```
+
+The volume and the chosen output are remembered across reboots. Monitor or external speakers also have their own volume control.
+
+---
+
 ## Change the password
 
 ```bash

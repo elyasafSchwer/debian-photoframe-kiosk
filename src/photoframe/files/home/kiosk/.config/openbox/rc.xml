@@ -6,6 +6,14 @@
   <keyboard>
     <keybind key="A-Tab"><action name="NextWindow"/></keybind>
     <keybind key="A-F4"><action name="Close"/></keybind>
+    <!-- Volume: Alt + the =/+ key or keypad +, Alt + minus, and keyboard media keys. -->
+    <keybind key="A-equal"><action name="Execute"><command>volume up</command></action></keybind>
+    <keybind key="A-KP_Add"><action name="Execute"><command>volume up</command></action></keybind>
+    <keybind key="A-minus"><action name="Execute"><command>volume down</command></action></keybind>
+    <keybind key="A-KP_Subtract"><action name="Execute"><command>volume down</command></action></keybind>
+    <keybind key="XF86AudioRaiseVolume"><action name="Execute"><command>volume up</command></action></keybind>
+    <keybind key="XF86AudioLowerVolume"><action name="Execute"><command>volume down</command></action></keybind>
+    <keybind key="XF86AudioMute"><action name="Execute"><command>volume mute</command></action></keybind>
   </keyboard>
   <mouse>
     <context name="Client">

@@ -7,6 +7,7 @@ Turn an old PC into a **Chrome kiosk + photo frame**. It's an unattended Debian 
 - **Photo slideshow screensaver** after 10 minutes idle: shuffled, still photos (no zoom/pan), 10 seconds each.
 - **Photos stored locally** on the PC's disk. They're automatically resized to screen size for a smooth slideshow, and the originals are kept.
 - **Three ways to add photos:** put them on the install USB, plug in a USB stick later, or copy them over the network (Windows share).
+- **Sound at 100%** by default, with **Alt+= / Alt+-** volume shortcuts.
 - **Automatic security updates**, including Chrome, plus a nightly reboot at 04:00.
 
 Built and tested for a Lenovo ThinkCentre (Intel i5, wired Ethernet). It should work on any x86-64 PC that can boot from USB, in BIOS or UEFI mode.
@@ -50,6 +51,7 @@ If the network was down during installation, the PC shows *"Finishing setup... p
 |---|---|
 | Switch keyboard language | **Alt+Shift** (left or right) |
 | Real full screen (hide tabs) | **F11** |
+| Volume up / down | **Alt+=** (the =/+ key, no Shift) or **Alt+keypad +** / **Alt+-**, or the keyboard's media keys |
 | Screensaver | Starts after 10 min idle; any key or mouse move returns to Chrome |
 | Text console | **Ctrl+Alt+F2** (back to Chrome: **Ctrl+Alt+F1**) |
 
@@ -102,6 +104,8 @@ Logs:
 - **Idle time:** change `timeout` in `src/photoframe/files/home/kiosk/.xscreensaver`.
 - **Resize target:** change `SIZE` in `src/photoframe/files/usr/local/bin/photo-resize`. The default is 1920x1080.
 - **Keyboard:** edit `src/photoframe/files/home/kiosk/.xinitrc`, and `/etc/default/keyboard` in `setup.sh`. For example, use `grp:ctrl_shift_toggle` to switch languages with Ctrl+Shift.
+- **Default volume:** `src/photoframe/files/home/kiosk/.config/wireplumber/wireplumber.conf.d/50-photoframe-volume.conf`. It only applies to outputs that have no saved volume yet.
+- **Volume shortcuts:** the `<keybind>` entries in `src/photoframe/files/home/kiosk/.config/openbox/rc.xml`.
 - **Hostname, timezone, mirror:** edit `src/preseed.cfg`.
 
 Then rebuild the ISO with `PASSWORD=... ./build.sh`.
