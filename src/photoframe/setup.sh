@@ -18,6 +18,14 @@ chmod 755 /usr/local/bin/*
 chown -R kiosk:kiosk /home/kiosk
 mkdir -p /srv/photos/originals /srv/photos/display
 chown -R kiosk:kiosk /srv/photos
+# Default keyboard for X (also used if the keyboard is unplugged and plugged back in).
+cat > /etc/default/keyboard <<'KB'
+XKBMODEL="pc105"
+XKBLAYOUT="us,il"
+XKBVARIANT=""
+XKBOPTIONS="grp:alt_shift_toggle"
+BACKSPACE="guess"
+KB
 sed -i 's/^GRUB_TIMEOUT=.*/GRUB_TIMEOUT=1/' /etc/default/grub
 update-grub
 

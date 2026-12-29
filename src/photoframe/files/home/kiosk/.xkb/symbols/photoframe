@@ -1,0 +1,11 @@
+// Right Alt is a plain Alt in every layout (the Hebrew layout normally makes it AltGr),
+// so Right Alt + Right Shift switches language both ways, like Left Alt + Left Shift.
+partial modifier_keys
+xkb_symbols "altshift" {
+    key <RALT> {
+        type[Group1] = "TWO_LEVEL", type[Group2] = "TWO_LEVEL",
+        symbols[Group1] = [ Alt_R, ISO_Next_Group ],
+        symbols[Group2] = [ Alt_R, ISO_Next_Group ]
+    };
+    modifier_map Mod1 { <RALT> };
+};

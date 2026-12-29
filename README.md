@@ -3,7 +3,7 @@
 Turn an old PC into a **Chrome kiosk + photo frame**. It's an unattended Debian 13 installer ISO that sets up:
 
 - **Google Chrome**, maximized and restarted automatically if closed. No Google sign-in required.
-- **English + Hebrew keyboard**, switched with **Ctrl+Shift**, like on Windows.
+- **English + Hebrew keyboard**, switched with **Alt+Shift** (left or right side), like on Windows.
 - **Photo slideshow screensaver** after 10 minutes idle: shuffled, still photos (no zoom/pan), 10 seconds each.
 - **Photos stored locally** on the PC's disk. They're automatically resized to screen size for a smooth slideshow, and the originals are kept.
 - **Three ways to add photos:** put them on the install USB, plug in a USB stick later, or copy them over the network (Windows share).
@@ -48,7 +48,7 @@ If the network was down during installation, the PC shows *"Finishing setup... p
 
 | | |
 |---|---|
-| Switch keyboard language | **Ctrl+Shift** |
+| Switch keyboard language | **Alt+Shift** (left or right) |
 | Real full screen (hide tabs) | **F11** |
 | Screensaver | Starts after 10 min idle; any key or mouse move returns to Chrome |
 | Text console | **Ctrl+Alt+F2** (back to Chrome: **Ctrl+Alt+F1**) |
@@ -101,7 +101,7 @@ Logs:
 - **Slideshow speed:** change `--image-display-duration` in `src/photoframe/files/usr/local/bin/photo-slideshow`.
 - **Idle time:** change `timeout` in `src/photoframe/files/home/kiosk/.xscreensaver`.
 - **Resize target:** change `SIZE` in `src/photoframe/files/usr/local/bin/photo-resize`. The default is 1920x1080.
-- **Keyboard:** edit `src/photoframe/files/home/kiosk/.xinitrc`. For example, use `grp:alt_shift_toggle` to switch languages with Alt+Shift.
+- **Keyboard:** edit `src/photoframe/files/home/kiosk/.xinitrc`, and `/etc/default/keyboard` in `setup.sh`. For example, use `grp:ctrl_shift_toggle` to switch languages with Ctrl+Shift.
 - **Hostname, timezone, mirror:** edit `src/preseed.cfg`.
 
 Then rebuild the ISO with `PASSWORD=... ./build.sh`.
